@@ -1,0 +1,45 @@
+x-db-vars: &app-env
+  APP__DB__HOST: postgres
+  APP__DB__PORT: 5432
+  APP__DB__USER: <user>
+  APP__DB__PASSWORD: <pwd>
+  APP__DB__NAME: postgres
+  APP__SECRET_KEY: <...>
+  APP__DEBUG: True
+
+
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:16
+    restart: always
+    ports:
+      - 5432:5432
+    volumes:
+      - pgs_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: <user>
+      POSTGRES_PASSWORD: <pwd>
+    command: -c shared_buffers=256MB -c max_connections=500
+    networks:
+      - gdb
+  app:
+    build:
+      context: .
+    container_name: app
+    environment:
+        <<: *app-env
+    command: gunicorn core.wsgi:application --bind :8000 --workers 4 --threads 2 --reload
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    networks:
+      - gdb
+
+volumes:
+  pgs_data:
+networks:
+  gdb:
+    driver: bridge
+    name: gdb

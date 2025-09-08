@@ -1,0 +1,81 @@
+
+[project]
+name = "gdb"
+version = "0.1.0"
+description = "test task gdb"
+authors = [
+    {name = "sergiu.frunza120@gmail.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ruff (>=0.12.12,<0.13.0)",
+    "mypy (>=1.17.1,<2.0.0)",
+    "drf-spectacular (>=0.28.0,<0.29.0)",
+    "djangorestframework (>=3.16.1,<4.0.0)",
+    "django (>=5.2.6,<6.0.0)",
+    "gunicorn (>=23.0.0,<24.0.0)",
+    "python-dotenv (>=1.1.1,<2.0.0)",
+    "psycopg[binary] (>=3.2.9,<4.0.0)",
+    "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
+    "drf-nested-routers (>=0.94.2,<0.95.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 120
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+fix = false
+exclude = [
+    "migrations",
+    "load_sample_data.py",
+    "tests"
+]
+
+[tool.ruff.lint]
+select = [
+    "A", "B", "C", "E", "F", "G", "I", "N", "Q", "S", "T", "W", "ARG", "BLE", "COM", "DJ", "DTZ", "EM", "ERA", "EXE",
+    "FBT", "ICN", "INP", "ISC", "NPY", "PD", "PGH", "PIE", "PL", "PT", "PTH", "PYI", "RET", "RSE", "RUF",  "SIM", "SLF",
+    "TCH", "TID", "TRY", "UP", "YTT", "C90", "UP", "F401"
+]
+ignore = ["COM812","ARG00", "PT009", "N802", "PLC0415", "FBT00", "S311", "RUF012", "PLR0912", "C901"]
+[tool.ruff.lint.per-file-ignores]
+"manage.py" = ["EM101", "TRY003"]
+"core/settings.py" = ["PLW1508"]
+"load_sample_data.py" = ["PLR2004"]
+"products/tests.py" = ["S106"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "products"]
+combine-as-imports = true
+split-on-trailing-comma = false
+order-by-type = true
+
+[tool.mypy]
+strict_optional = false
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+check_untyped_defs = true
+ignore_missing_imports = true
+follow_imports = "normal"
+exclude = 'migrations/'
+disable_error_code = ["no-untyped-def"]
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.1.0"
+
